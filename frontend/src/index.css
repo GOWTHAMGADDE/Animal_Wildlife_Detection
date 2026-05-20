@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100;
+  font-family: "Segoe UI", "Inter", sans-serif;
+  min-height: 100vh;
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(59, 125, 63, 0.18), transparent 38%),
+    radial-gradient(circle at 85% 10%, rgba(121, 169, 209, 0.16), transparent 32%),
+    radial-gradient(circle at 50% 100%, rgba(91, 74, 54, 0.15), transparent 36%);
+}
+
+.glass-panel {
+  @apply bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border border-white/30 dark:border-slate-700/60;
+}
+
+.hero-title {
+  background: linear-gradient(90deg, #3b7d3f, #79a9d1, #6b8f71);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}

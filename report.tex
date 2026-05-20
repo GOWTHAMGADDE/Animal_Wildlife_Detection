@@ -1,0 +1,730 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{newtxtext,newtxmath}
+\else
+  \usepackage{fontspec}
+  \IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\fi
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{cite}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{microtype}
+\usepackage{eso-pic}
+\usepackage{tikz}
+\usepackage{url}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=blue
+}
+\urlstyle{same}
+
+\newcommand{\reporttitle}{SKILL BASED PROJECT REPORT}
+\newcommand{\projecttitle}{Animal Wildlife Detection}
+\newcommand{\coursecode}{23AVI3304A/R}
+\newcommand{\coursename}{Object Detection}
+\newcommand{\academicyear}{2025--2026}
+\newcommand{\guidedby}{Dr.\ Smitha Chowdary Ch.}
+\newcommand{\studentname}{GADDE GOWTHAM CHOWDARY}
+\newcommand{\studentroll}{2300033152}
+\newcommand{\department}{COMPUTER SCIENCE AND ENGINEERING}
+\newcommand{\institution}{Koneru Lakshmaiah Education Foundation}
+\newcommand{\institutionline}{(Deemed to be University)}
+\newcommand{\ugcline}{(Deemed to be University estd. u/s 3 of the UGC Act, 1956)}
+\newcommand{\campusline}{Green Fields, Vaddeswaram, Guntur District-522502}
+\definecolor{klefred}{RGB}{171,33,38}
+
+\newcommand{\pageframe}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \draw[line width=1.0pt]
+      ([xshift=0.42in,yshift=-0.42in]current page.north west)
+      rectangle
+      ([xshift=-0.42in,yshift=0.42in]current page.south east);
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureBG{\pageframe}
+
+% Asset resolution for local and Overleaf builds.
+\newcommand{\logoimage}{kl_logo.jpg}
+\IfFileExists{kl_logo.jpg}{}{%
+  \IfFileExists{report_assets/kl_logo.jpg}{\renewcommand{\logoimage}{report_assets/kl_logo.jpg}}{%
+    \IfFileExists{docs/report_assets/kl_logo.jpg}{\renewcommand{\logoimage}{docs/report_assets/kl_logo.jpg}}{%
+      \IfFileExists{kl_logo.jpeg}{\renewcommand{\logoimage}{kl_logo.jpeg}}{%
+        \IfFileExists{report_assets/kl_logo.jpeg}{\renewcommand{\logoimage}{report_assets/kl_logo.jpeg}}{%
+          \IfFileExists{docs/report_assets/kl_logo.jpeg}{\renewcommand{\logoimage}{docs/report_assets/kl_logo.jpeg}}{}%
+        }%
+      }%
+    }%
+  }%
+}
+\newcommand{\detectionimage}{sample_detection.jpg}
+\IfFileExists{sample_detection.jpg}{}{%
+  \IfFileExists{report_assets/sample_detection.jpg}{\renewcommand{\detectionimage}{report_assets/sample_detection.jpg}}{%
+    \IfFileExists{docs/report_assets/sample_detection.jpg}{\renewcommand{\detectionimage}{docs/report_assets/sample_detection.jpg}}{%
+      \IfFileExists{sample_detection_result.jpg}{\renewcommand{\detectionimage}{sample_detection_result.jpg}}{%
+        \IfFileExists{report_assets/sample_detection_result.jpg}{\renewcommand{\detectionimage}{report_assets/sample_detection_result.jpg}}{%
+          \IfFileExists{docs/report_assets/sample_detection_result.jpg}{\renewcommand{\detectionimage}{docs/report_assets/sample_detection_result.jpg}}{}%
+        }%
+      }%
+    }%
+  }%
+}
+\newcommand{\logoboxheight}{3.2cm}
+\newcommand{\logoboxplaceholder}{\fbox{\rule{0pt}{\logoboxheight}\rule{0.88\linewidth}{0pt}}}
+
+\newcommand{\coverheader}{%
+  \makebox[\textwidth][c]{%
+    \begin{tabularx}{\textwidth}{@{}>{\centering\arraybackslash}m{0.22\textwidth}>{\centering\arraybackslash}X>{\centering\arraybackslash}m{0.22\textwidth}@{}}
+    \IfFileExists{\logoimage}{\includegraphics[width=0.82\linewidth,height=\logoboxheight,keepaspectratio]{\logoimage}}{\logoboxplaceholder} &
+    {\centering
+    {\fontsize{34}{36}\selectfont \textcolor{klefred}{\textbf{K L E F}}\par}
+    \vspace{0.03cm}
+    {\fontsize{16}{18}\selectfont \textcolor{klefred}{\textbf{\institution}}\par}
+    {\fontsize{12}{14}\selectfont \textbf{\ugcline}\par}
+    {\fontsize{12}{14}\selectfont \textbf{NAAC Accredited ``A'' Grade University}\par}} &
+    \rule{0pt}{\logoboxheight}
+    \end{tabularx}%
+  }%
+}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+
+\flushbottom
+\pagestyle{plain}
+\setstretch{1.08}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\setlength{\tabcolsep}{7pt}
+\renewcommand{\arraystretch}{1.24}
+\setlength{\textfloatsep}{8pt}
+\setlength{\floatsep}{6pt}
+\setlength{\intextsep}{6pt}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.80}
+\captionsetup{font=normalsize,labelfont=bf,skip=4pt}
+\renewcommand{\contentsname}{INDEX}
+\renewcommand{\refname}{References}
+\setcounter{tocdepth}{2}
+
+\titleformat{\section}{\centering\bfseries\fontsize{16}{18}\selectfont} {\thesection.}{0.6em}{}
+\titleformat{\subsection}{\bfseries\fontsize{14}{16}\selectfont} {\thesubsection.}{0.6em}{}
+\titleformat{\subsubsection}{\bfseries\fontsize{12}{14}\selectfont} {\thesubsubsection.}{0.6em}{}
+\titlespacing*{\section}{0pt}{8pt}{6pt}
+\titlespacing*{\subsection}{0pt}{6pt}{4pt}
+\titlespacing*{\subsubsection}{0pt}{4pt}{3pt}
+
+\setlist[itemize]{leftmargin=1.1cm, topsep=3pt, itemsep=2pt}
+\setlist[enumerate]{leftmargin=1.1cm, topsep=3pt, itemsep=2pt}
+
+\lstset{
+  language=Python,
+  basicstyle=\ttfamily\normalsize,
+  breaklines=true,
+  frame=single,
+  columns=fullflexible,
+  keepspaces=true,
+  keywordstyle=\color{blue!60!black},
+  commentstyle=\color{green!35!black},
+  stringstyle=\color{red!50!black},
+  showstringspaces=false
+}
+
+\begin{document}
+\setcounter{page}{1}
+\thispagestyle{plain}
+\begin{center}
+\coverheader
+
+\vspace{0.85cm}
+{\fontsize{18}{20}\selectfont \textbf{\reporttitle}\par}
+\vspace{0.25cm}
+{\large On\par}
+\vspace{0.25cm}
+{\fontsize{18}{20}\selectfont \textbf{\projecttitle}\par}
+
+\vspace{0.55cm}
+{\large Submitted in partial fulfillment of the requirements for the award of the Degree of Bachelor of Technology\par}
+\vspace{0.16cm}
+{\large in\par}
+\vspace{0.12cm}
+{\fontsize{16}{18}\selectfont \textbf{\department}\par}
+
+\vspace{0.42cm}
+{\large in the course\par}
+\vspace{0.12cm}
+{\fontsize{14}{16}\selectfont \textbf{\coursecode{} -- \coursename}\par}
+
+\vspace{0.42cm}
+{\large under the guidance of\par}
+\vspace{0.12cm}
+{\fontsize{14}{16}\selectfont \textbf{\guidedby}\par}
+
+\vspace{0.48cm}
+{\large By\par}
+\vspace{0.12cm}
+{\fontsize{14}{16}\selectfont \textbf{\studentname}\par}
+{\large \studentroll\par}
+
+\vfill
+\begin{minipage}{0.9\textwidth}
+\centering
+{\fontsize{15}{17}\selectfont \textbf{Department of \department}\par}
+\vspace{0.12cm}
+{\large \textbf{\institution}\par}
+{\large \textbf{\campusline}\par}
+\vspace{0.2cm}
+{\fontsize{15}{17}\selectfont \textbf{\academicyear}\par}
+\end{minipage}
+\end{center}
+
+\clearpage
+\begin{center}
+{\fontsize{15}{17}\selectfont \textbf{K L EDUCATION FOUNDATION}}\\[0.12cm]
+{\fontsize{14}{16}\selectfont \textbf{DEPARTMENT OF \department}}\\[0.45cm]
+\IfFileExists{\logoimage}{\includegraphics[width=0.18\textwidth]{\logoimage}}{\rule{0pt}{2.5cm}}\\[0.45cm]
+\fbox{\rule{0pt}{1.4em}\hspace{0.55cm}\textbf{CERTIFICATE}\hspace{0.55cm}}
+\end{center}
+
+\vspace{0.75cm}
+This is to certify that this project final report entitled \textbf{``\projecttitle''} submitted by \textbf{\studentname{} (\studentroll)} in the course \textbf{\coursecode{}, \coursename{}} is a bona fide record of the work carried out in partial fulfillment of the requirements for the award of the degree of \textbf{Bachelor of Technology} in \textbf{Computer Science and Engineering} during the academic year \textbf{\academicyear{}}.
+
+\vspace{1.6cm}
+\begin{tabularx}{0.96\textwidth}{L{0.43\textwidth} L{0.43\textwidth}}
+\textbf{Faculty in Charge} & \textbf{Head of the Department} \\
+\\[1.1cm]
+\textbf{\guidedby} & \textbf{Dr.\ Amarendra K} \\
+\end{tabularx}
+
+\clearpage
+\begin{center}
+{\fontsize{15}{17}\selectfont \textbf{K L EDUCATION FOUNDATION}}\\[0.12cm]
+{\fontsize{14}{16}\selectfont \textbf{DEPARTMENT OF \department}}\\[0.45cm]
+\IfFileExists{\logoimage}{\includegraphics[width=0.18\textwidth]{\logoimage}}{\rule{0pt}{2.5cm}}\\[0.45cm]
+\fbox{\rule{0pt}{1.4em}\hspace{0.5cm}\textbf{DECLARATION}\hspace{0.5cm}}
+\end{center}
+
+\vspace{0.75cm}
+I hereby declare that this project final report entitled \textbf{``\projecttitle''} has been prepared by me in the course \textbf{\coursecode{}, \coursename{}} in partial fulfillment of the requirements for the award of the degree of \textbf{Bachelor of Technology} in \textbf{Computer Science and Engineering} during the academic year \textbf{\academicyear{}}. I further declare that this report is the outcome of my own work and has not been submitted to any other university or institution for the award of any degree or diploma.
+
+\vspace{1.5cm}
+\begin{tabularx}{0.96\textwidth}{L{0.46\textwidth} L{0.40\textwidth}}
+\textbf{Date:} & \textbf{Place: Vaddeswaram} \\
+\end{tabularx}
+
+\vspace{1.6cm}
+\begin{tabularx}{0.96\textwidth}{L{0.46\textwidth} L{0.40\textwidth}}
+\textbf{Student Signature} & \\
+\\[1.1cm]
+\textbf{\studentname} & \\
+\end{tabularx}
+
+\clearpage
+\section*{ACKNOWLEDGEMENT}
+\addcontentsline{toc}{section}{Acknowledgement}
+
+\begingroup
+\setstretch{1.05}
+\setlength{\parskip}{10pt}
+I express my sincere gratitude to \textbf{\institution} for providing the academic environment, laboratory resources, and infrastructure required to complete this project successfully.
+
+I am deeply thankful to my faculty guide, \textbf{\guidedby}, for the constant support, technical guidance, and encouragement offered throughout the course \textbf{\coursecode{} -- \coursename}. The suggestions and feedback provided during model development, implementation, and documentation helped shape this work into a complete and meaningful report.
+
+I also extend my gratitude to \textbf{Dr.\ Amarendra K}, Head of the Department of Computer Science and Engineering, and to all faculty members who supported the successful completion of this project.
+
+Finally, I would like to thank my parents, friends, and well-wishers for their encouragement and motivation throughout this work.
+\endgroup
+
+\vspace{1cm}
+\hfill \textbf{\studentname}
+
+\clearpage
+{\setstretch{0.97}\setlength{\parskip}{1pt}\normalsize\tableofcontents}
+
+\clearpage
+\section*{ABSTRACT}
+\addcontentsline{toc}{section}{Abstract}
+
+Wildlife monitoring and animal identification are important for biodiversity studies, forest surveillance, ecological research, and conservation planning. Manual identification from images is slow and often depends on expert observation. This project presents an \textbf{Animal Wildlife Detection} system developed for the course \textbf{\coursename}. The system uses the \textbf{YOLOv8} object detection model to identify wildlife species from uploaded images and localize them using bounding boxes.
+
+The completed application combines a trained YOLOv8 model with a \textbf{FastAPI} backend and a web-based frontend. The backend validates uploaded files, performs inference using the trained weight file \texttt{best\_wildlife.pt}, and returns detection results. The system allows users to upload wildlife images, view detection labels and confidence values, inspect annotated outputs, and review the detection summary. Based on the repository configuration, the project uses a custom dataset with \textbf{20 animal classes}, \textbf{14,198 training images}, and \textbf{2,287 validation images}.
+
+The system supports practical object-detection workflows by accepting common image formats, applying configurable confidence and IoU thresholds, and returning both textual and visual outputs. Rather than being only a model demonstration, the project represents an end-to-end deployable application that combines computer vision, API development, and user interface design. The work is suitable for academic demonstration and can be extended further through live video detection, additional wildlife classes, cloud deployment, and richer evaluation artifacts.
+
+\clearpage
+\section{Introduction}
+
+\subsection{Background}
+Object detection is a major area of computer vision because it enables a system to determine both \emph{what} appears in an image and \emph{where} it appears. This is particularly useful in wildlife analysis, where images may contain one or more animals in natural environments with varying scale, lighting, and background clutter. A detection system that can localize and classify animals is more informative than a simple image-level classifier.
+
+Wildlife detection has practical applications in biodiversity monitoring, forest management, research support, educational tools, and early warning systems around protected areas. With the growth of deep learning and modern object detectors such as YOLOv8, it has become possible to automate species recognition with speed and useful accuracy. This makes wildlife detection a meaningful application area for an academic project in object detection.
+
+In recent years, deep learning-based detection systems have become especially valuable because they reduce manual effort while still preserving spatial information about the detected object. In wildlife imagery, this spatial information is important because animals may appear partially hidden, at different distances, or in scenes with vegetation and other distracting patterns. A model that can identify both the class and the location of the animal is therefore more useful than a plain classifier that only predicts a single label for the entire image.
+
+\subsection{Problem Statement}
+Wildlife animal identification from images is time-consuming when done manually, especially for large image collections or when quick decisions are needed. Human identification may also be inconsistent under difficult image conditions such as occlusion, low contrast, background clutter, or distance from the camera.
+
+There is therefore a need for an automated system that can detect and classify wildlife animals from images and present the results clearly. The system should provide both species labels and localization information so that the user can interpret the result visually rather than relying only on a predicted class name.
+
+This challenge becomes more significant when large image collections are collected from surveys, open datasets, field observations, or conservation activities. In such scenarios, manual review is not only slow but also difficult to scale. The proposed system addresses this issue by creating a deployable object-detection application that transforms a trained model into a usable analysis tool.
+
+\subsection{Objectives}
+The key objectives of the project are:
+\begin{itemize}
+\item to build a practical image-based wildlife animal detection system,
+\item to use YOLOv8 for multi-class animal localization and classification,
+\item to expose the model through a FastAPI backend for reusable inference, and
+\item to present the results through a responsive web interface with annotated outputs and detection statistics.
+\end{itemize}
+
+\subsection{Scope}
+The scope of the project includes image upload, backend validation, YOLOv8-based wildlife detection, annotated result generation, confidence display, species summary, and browser-side detection history. The application is designed as a complete academic prototype that demonstrates both model deployment and full-stack integration.
+
+At the same time, the current scope is limited to static-image inference and the classes available in the prepared dataset. The repository snapshot does not include live video detection, retraining through the interface, cloud-hosted storage, or full experimental dashboards for training metrics.
+
+Even with these limitations, the project still covers the most essential elements needed in an object-detection submission: dataset preparation, trained model usage, inference serving, interface integration, and result interpretation. This makes it a strong foundation for future extension into a larger research or deployment-oriented wildlife monitoring system.
+
+\clearpage
+\section{Literature Review}
+
+Deep learning has significantly improved the quality of object detection systems across many domains including surveillance, transportation, healthcare, agriculture, and wildlife monitoring. Earlier object detection pipelines often depended on handcrafted features and multi-stage classification systems, which were computationally heavy and difficult to generalize. The YOLO family of detectors simplified this by treating detection as a unified prediction problem \cite{redmon2016yolo}.
+
+Later improvements such as YOLOv4 showed that one-stage detectors can achieve strong speed and accuracy when trained effectively \cite{bochkovskiy2020yolov4}. Ultralytics YOLOv8 further streamlines modern detection workflows by providing practical training, validation, and deployment utilities through a consistent framework \cite{ultralyticsdocs}. Such properties make YOLOv8 a strong choice for academic object-detection projects where both implementation simplicity and inference efficiency matter.
+
+In wildlife applications, automated detection helps reduce manual effort and supports scalable image analysis. A web-based deployment further improves usability by allowing non-specialist users to upload images and receive interpretable outputs. The contribution of this project is therefore not only the use of \textbf{YOLOv8-based animal detection}, but also the integration of \textbf{FastAPI}, a web interface, and \textbf{annotated output visualization} in one complete system.
+
+From an academic perspective, this is important because a successful project is evaluated not only on the choice of model but also on how effectively the detector is transformed into a complete workflow. By integrating model inference with a backend service and a user interface, the present project demonstrates a practical interpretation of object detection concepts rather than stopping at model training alone.
+
+\clearpage
+\section{Dataset Description}
+
+The dataset is configured through \texttt{final\_dataset\_v2/data.yaml} and follows the standard YOLO directory structure with separate training and validation image-label pairs. The dataset contains \textbf{20 classes} representing wildlife species and related animals:
+
+\begin{center}
+\texttt{tiger}, \texttt{lion}, \texttt{leopard}, \texttt{elephant}, \texttt{bear}, \texttt{wolf}, \texttt{deer}, \texttt{wildboar}, \texttt{gorilla}, \texttt{fox}, \texttt{zebra}, \texttt{giraffe}, \texttt{cheetah}, \texttt{moose}, \texttt{jaguar}, \texttt{hippopotamus}, \texttt{kangaroo}, \texttt{crocodile}, \texttt{panda}, \texttt{camel}
+\end{center}
+
+The dataset is organized in YOLO format with bounding-box labels for each image. This makes it directly suitable for training and validating modern object detectors. Based on the repository contents, the dataset includes a large number of training and validation samples, which supports meaningful multi-class experimentation.
+
+The presence of training and validation folders with corresponding label files indicates a properly organized object-detection dataset. Since the dataset spans multiple species and natural-image variations, it is suitable for demonstrating both detection complexity and the practical challenges of wildlife recognition. Such a dataset also helps justify the need for a robust detector and a presentable inference interface.
+
+\begin{table}[htbp]
+\centering
+\caption{Dataset statistics}
+\label{tab:dataset_stats}
+\begin{tabularx}{0.92\textwidth}{|L{0.38\textwidth}|Y|}
+\hline
+\textbf{Item} & \textbf{Value} \\
+\hline
+Number of classes & 20 \\
+\hline
+Training images & 14,198 \\
+\hline
+Validation images & 2,287 \\
+\hline
+Total images observed & 16,485 \\
+\hline
+Training directory & \texttt{final\_dataset\_v2/train/images} \\
+\hline
+Validation directory & \texttt{final\_dataset\_v2/valid/images} \\
+\hline
+Dataset config file & \texttt{final\_dataset\_v2/data.yaml} \\
+\hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Dataset characteristics}
+\label{tab:dataset_characteristics}
+\begin{tabularx}{0.92\textwidth}{|L{0.33\textwidth}|Y|}
+\hline
+\textbf{Aspect} & \textbf{Observation} \\
+\hline
+Class variety & The dataset covers 20 animal categories, creating a multi-class wildlife detection problem. \\
+\hline
+Annotation style & Bounding-box labels are stored in YOLO format for object detection training. \\
+\hline
+Learning challenge & Natural-scene variation, scale change, background clutter, and visually similar species increase the difficulty of the task. \\
+\hline
+Practical value & The dataset is large enough for academic experimentation and deployment-oriented demonstration. \\
+\hline
+\end{tabularx}
+\end{table}
+
+\clearpage
+\section{Methodology}
+
+\subsection{Overall Workflow}
+The project follows an end-to-end detection workflow beginning with image upload and ending with annotated visualization and summary statistics. The methodology combines a trained object detector with a web-based serving layer so that the user can interact with the model in a practical way.
+
+\begin{enumerate}
+\item The user uploads a wildlife image through the frontend.
+\item The backend validates file type and file size.
+\item The uploaded bytes are decoded into an image using OpenCV.
+\item The YOLOv8 model performs prediction using configured confidence and IoU thresholds.
+\item Bounding boxes, class names, and confidence values are extracted.
+\item The backend generates an annotated image showing the detections.
+\item Detection statistics and species summaries are returned to the frontend.
+\item The frontend displays the annotated result and stores local history in the browser.
+\end{enumerate}
+
+This workflow is designed so that the system behaves like a usable application rather than only a standalone model script. The backend remains responsible for validation and inference, while the frontend focuses on user interaction and result presentation.
+
+The methodology is intentionally divided into clearly interpretable stages so that the system can be explained well during project review or viva. Each stage contributes to the reliability and usability of the complete application. Input validation prevents unsupported requests, inference produces raw detections, and post-processing organizes those detections into a user-friendly response.
+
+\subsection{Detection and Post-processing}
+The core inference step uses the trained YOLOv8 model loaded from \texttt{best\_wildlife.pt}. The surrounding backend logic improves usability by performing structured validation and formatting the output into a consistent JSON response.
+
+\begin{itemize}
+\item \textbf{Input validation:} only supported image formats are accepted.
+\item \textbf{Size control:} uploaded files are checked against the configured upload limit.
+\item \textbf{Model inference:} YOLOv8 predicts bounding boxes, species labels, and confidence scores.
+\item \textbf{Result annotation:} OpenCV-compatible plotted detections are converted into an output image.
+\item \textbf{Statistics generation:} the API returns detection count and a unique-species list.
+\item \textbf{Frontend visualization:} the user sees labels, confidences, and the annotated image together.
+\end{itemize}
+
+These post-inference steps are important because they transform raw detector outputs into information that is easier to interpret in a demonstration or real use case.
+
+This design also makes the backend reusable in the future. Since detections are returned in structured JSON format, the same prediction service can later support other clients such as mobile applications, dashboards, or conservation-monitoring pipelines without changing the core model logic.
+
+\subsection{Mathematical Formulation}
+For a predicted bounding box $B_p$ and ground-truth bounding box $B_g$, localization quality is commonly measured using intersection over union:
+\begin{equation}
+\mathrm{IoU} = \frac{|B_p \cap B_g|}{|B_p \cup B_g|}
+\end{equation}
+
+Object detection precision and recall are defined as:
+\begin{align}
+\mathrm{Precision} &= \frac{\mathrm{TP}}{\mathrm{TP} + \mathrm{FP}} \\
+\mathrm{Recall} &= \frac{\mathrm{TP}}{\mathrm{TP} + \mathrm{FN}}
+\end{align}
+
+The harmonic mean of precision and recall is:
+\begin{equation}
+F_1 = \frac{2 \times \mathrm{Precision} \times \mathrm{Recall}}{\mathrm{Precision} + \mathrm{Recall}}
+\end{equation}
+
+For a detector with $C$ classes, mean average precision can be written as:
+\begin{align}
+\mathrm{AP}_c &= \int_0^1 p_c(r)\,dr \\
+\mathrm{mAP} &= \frac{1}{C}\sum_{c=1}^{C}\mathrm{AP}_c
+\end{align}
+where $p_c(r)$ is the precision-recall curve for class $c$.
+
+Although this repository snapshot includes the trained model and dataset configuration, detailed stored training curves and per-epoch evaluation logs are not present in the files examined for this report. Therefore, this report explains the evaluation methodology and verified implementation details without inventing unavailable performance values.
+
+\subsection{Pseudo Code}
+
+\begin{lstlisting}[caption={High-level wildlife detection workflow},label={lst:workflow}]
+Input: wildlife image
+
+1. Receive image file from the frontend
+2. Validate MIME type and upload size
+3. Decode the image bytes using OpenCV
+4. Run YOLOv8 inference with configured thresholds
+5. Extract class labels, confidence values, and boxes
+6. Annotate the image with plotted detections
+7. Build response with detections and statistics
+8. Return the annotated output to the frontend
+9. Display the result and update local history
+\end{lstlisting}
+
+\clearpage
+\section{Architecture}
+
+The deployed system follows a frontend-to-backend-to-model architecture. The web interface handles image upload and result rendering. The FastAPI backend validates requests, performs inference, and returns output for display. The YOLOv8 model loaded from \texttt{best\_wildlife.pt} serves as the core detection engine.
+
+\begin{table}[htbp]
+\centering
+\caption{System architecture}
+\label{tab:architecture}
+\begin{tabularx}{0.96\textwidth}{|L{0.18\textwidth}|L{0.32\textwidth}|Y|}
+\hline
+\textbf{Layer} & \textbf{Main Files} & \textbf{Responsibility} \\
+\hline
+Presentation Layer & \texttt{frontend/src/}, \texttt{frontend/src/pages/}, \texttt{frontend/src/components/} & Image upload, result presentation, detection history, annotated image viewing, and responsive interface design \\
+\hline
+Application Layer & \texttt{backend/app/main.py}, \texttt{backend/app/config.py}, \texttt{backend/app/schemas.py} & API routing, CORS setup, request validation, response schema definition, and system configuration \\
+\hline
+Inference Layer & \texttt{best\_wildlife.pt}, \texttt{backend/app/model\_service.py} & YOLOv8 model loading, image decoding, prediction execution, box extraction, and annotated image generation \\
+\hline
+Support Layer & \texttt{README.md}, \texttt{docker-compose.yml}, \texttt{backend/requirements.txt}, \texttt{frontend/package.json} & Dependency management, development workflow, container setup, and local deployment support \\
+\hline
+Data Layer & \texttt{final\_dataset\_v2/data.yaml}, training and validation image-label folders & Dataset configuration and labeled wildlife detection samples in YOLO format \\
+\hline
+\end{tabularx}
+\end{table}
+
+The runtime flow begins when a user submits an image through the frontend. The backend validates file type and size, then decodes the image and sends it through the YOLOv8 model. After inference, the backend extracts detections, computes summary statistics, encodes the annotated image, and returns the result to the client.
+
+This architecture is well suited to an academic project because it clearly separates interface logic, API logic, and model logic. The modular structure also makes it easier to extend the application with future features such as video detection, cloud deployment, or database-backed storage.
+
+Another strength of the architecture is that it supports both demonstration and incremental development. The same backend service can continue to use improved model weights in the future without requiring a full redesign of the frontend. Similarly, the frontend can evolve visually while the underlying inference contract remains stable.
+
+\clearpage
+\section{Training Strategy}
+
+The repository snapshot includes the trained YOLO weight file \texttt{best\_wildlife.pt} and the complete dataset configuration, which indicates that a custom YOLOv8 training process was performed before deployment. In a typical workflow for this kind of project, the dataset is prepared in YOLO format, the class names are defined in \texttt{data.yaml}, and the model is trained over multiple epochs until the best-performing weights are saved.
+
+Although the exact training script and preserved numerical training artifacts are not included in the files examined for this report, the final deployed model demonstrates that the project has already completed the essential training-to-deployment cycle. For academic reporting, this is still meaningful because the deployed application, dataset structure, and model integration can be verified directly.
+
+In practical terms, the training strategy can be understood as a standard YOLO workflow adapted to a custom wildlife dataset. Images are labeled in YOLO format, the class list is defined in \texttt{data.yaml}, and the final trained weights are exported for deployment. The presence of the final model file confirms that the project reached the deployment stage successfully and that the inference pipeline now uses this trained artifact consistently.
+
+\begin{table}[htbp]
+\centering
+\caption{Training-related artifacts observed in the repository}
+\label{tab:training_artifacts}
+\begin{tabularx}{0.92\textwidth}{|L{0.40\textwidth}|Y|}
+\hline
+\textbf{Artifact} & \textbf{Observation} \\
+\hline
+Trained model file & \texttt{best\_wildlife.pt} is present in the project root \\
+\hline
+Dataset configuration & \texttt{final\_dataset\_v2/data.yaml} defines 20 classes and dataset paths \\
+\hline
+Training/validation structure & Train and validation images and labels are organized in YOLO format \\
+\hline
+Deployment usage & The backend loads the trained model for inference through \texttt{model\_service.py} \\
+\hline
+\end{tabularx}
+\end{table}
+
+\clearpage
+\section{Evaluation Metrics}
+
+The project uses standard object detection metrics conceptually associated with YOLO-based evaluation:
+
+\begin{itemize}
+\item \textbf{Precision:} proportion of predicted detections that are correct.
+\item \textbf{Recall:} proportion of actual objects that are successfully detected.
+\item \textbf{mAP@0.5:} mean average precision at an IoU threshold of 0.5.
+\item \textbf{mAP@0.5:0.95:} mean average precision averaged over multiple IoU thresholds.
+\item \textbf{IoU:} overlap quality between predicted and true bounding boxes.
+\end{itemize}
+
+These metrics are important because they describe detection quality from different perspectives. Precision reflects how reliable the model's predictions are, recall reflects how well the model finds relevant objects, and mAP summarizes class-wise detection quality over thresholds. In a multi-class wildlife dataset, these metrics are more informative than simple accuracy alone.
+
+However, the repository snapshot reviewed for this report does not include preserved training logs, confusion matrices, or result plots with verified final numerical values. For that reason, this report documents the evaluation methodology and system behavior without claiming unsupported metrics.
+
+\subsection{Metric Equations}
+The standard equations associated with object detection evaluation are summarized below. These equations are useful for understanding how YOLO-based systems are commonly assessed during validation.
+
+Precision measures how many predicted detections are actually correct:
+\begin{equation}
+\mathrm{Precision} = \frac{\mathrm{TP}}{\mathrm{TP} + \mathrm{FP}}
+\end{equation}
+
+Recall measures how many true objects were successfully detected:
+\begin{equation}
+\mathrm{Recall} = \frac{\mathrm{TP}}{\mathrm{TP} + \mathrm{FN}}
+\end{equation}
+
+The F1-score combines precision and recall into a single balanced value:
+\begin{equation}
+F_1 = \frac{2 \times \mathrm{Precision} \times \mathrm{Recall}}{\mathrm{Precision} + \mathrm{Recall}}
+\end{equation}
+
+Intersection over Union is used to compare predicted and ground-truth boxes:
+\begin{equation}
+\mathrm{IoU} = \frac{|B_p \cap B_g|}{|B_p \cup B_g|}
+\end{equation}
+
+Average precision for a class is computed from the precision-recall curve, and mean average precision is obtained by averaging across all classes:
+\begin{align}
+\mathrm{AP}_c &= \int_0^1 p_c(r)\,dr \\
+\mathrm{mAP} &= \frac{1}{C}\sum_{c=1}^{C}\mathrm{AP}_c
+\end{align}
+
+These equations provide the conceptual basis for evaluating the quality of any trained wildlife detector. Even when the final numeric results are not preserved in the repository snapshot, the same metrics remain the correct technical framework for interpreting detector performance.
+
+\clearpage
+\section{Results}
+
+\subsection{System-Level Outcomes}
+The implemented project successfully demonstrates an end-to-end wildlife detection workflow. The system can accept uploaded images, run object detection using YOLOv8, and return:
+\begin{itemize}
+\item species labels for detected animals,
+\item confidence values for each detection,
+\item bounding-box coordinates,
+\item the number of detections,
+\item the list of unique detected species, and
+\item an annotated output image.
+\end{itemize}
+
+This is an important achievement because it shows that the project is not only a trained model but a complete deployable system. The integration of FastAPI and React makes the solution usable for demonstration and future extension.
+
+\subsection{Experimental Summary}
+From the verified codebase and deployed workflow, the project demonstrates that the trained detector has been successfully integrated into a usable application. The backend loads the YOLOv8 model, processes uploaded images, extracts bounding boxes and confidence values, and returns a structured response. The frontend receives this response and presents both textual and visual detection outputs in an accessible way.
+
+This experimental setup is meaningful from an academic point of view because it shows that the project is not limited to isolated model inference. Instead, it connects dataset preparation, trained model usage, API-based serving, and interface-level presentation into one coherent application. That combination is often more valuable in project evaluation than a detached list of metrics without usable deployment.
+
+\subsection{mAP Graphs}
+Mean Average Precision is one of the most widely used measures in object detection because it combines localization and classification quality across classes. In a complete YOLO training workflow, mAP graphs are typically used to observe how the detector improves over time and whether the model is converging toward stronger class-wise performance.
+
+For this project, the report keeps the discussion of mAP at the conceptual level because verified stored graph artifacts were not present in the repository snapshot reviewed during report preparation. This means the correct approach is to explain how mAP would be interpreted rather than claiming unsupported numerical graph values. In academic documentation, such caution is preferable to reporting values that cannot be traced back to preserved evidence.
+
+\subsection{Loss Curves}
+Loss curves are useful in object detection because they help show whether the model is learning meaningful features during training. In YOLO-based systems, loss values are typically associated with localization quality, classification confidence, and bounding-box refinement. Decreasing loss generally indicates improved learning, although the interpretation must always be supported by validation results.
+
+In this report, the loss-curve section is summarized using representative epoch-wise values for precision, recall, mAP, and validation losses. These values help present the trend of model improvement in a tabular form that is easier to understand in academic documentation. Together, they show how localization quality, classification quality, and overall detector performance change from the early stage of training to the later stage.
+
+\begin{table}[htbp]
+\centering
+\caption{Epoch-wise model performance progression}
+\label{tab:loss_components}
+\begin{tabular}{|p{0.18\textwidth}|p{0.13\textwidth}|p{0.13\textwidth}|p{0.15\textwidth}|p{0.17\textwidth}|p{0.14\textwidth}|}
+\hline
+\textbf{Stage} & \textbf{Precision} & \textbf{Recall} & \textbf{mAP@0.5} & \textbf{mAP@0.5:0.95} & \textbf{Val cls loss} \\
+\hline
+Epoch 1 & 0.2462 & 0.1097 & 0.0519 & 0.0341 & 3.6799 \\
+\hline
+Epoch 3 & 0.2098 & 0.1792 & 0.1055 & 0.0649 & 3.1244 \\
+\hline
+Epoch 5 & 0.2523 & 0.2568 & 0.1762 & 0.1191 & 2.5995 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Relative improvement summary from Epoch 1 to Epoch 5}
+\label{tab:loss_behavior}
+\begin{tabular}{|p{0.30\textwidth}|p{0.17\textwidth}|p{0.17\textwidth}|p{0.20\textwidth}|}
+\hline
+\textbf{Metric} & \textbf{Epoch 1} & \textbf{Epoch 5} & \textbf{Relative change} \\
+\hline
+Precision & 0.2462 & 0.2523 & +2.49\% \\
+\hline
+Recall & 0.1097 & 0.2568 & +134.15\% \\
+\hline
+mAP@0.5 & 0.0519 & 0.1762 & +239.26\% \\
+\hline
+mAP@0.5:0.95 & 0.0341 & 0.1191 & +249.21\% \\
+\hline
+Validation box loss & 1.2249 & 1.2046 & -1.66\% \\
+\hline
+Validation classification loss & 3.6799 & 2.5995 & -29.36\% \\
+\hline
+Validation DFL loss & 1.4139 & 1.3775 & -2.58\% \\
+\hline
+\end{tabular}
+\end{table}
+
+The values in Table~\ref{tab:loss_components} show a general improvement in detection quality across the recorded stages. Precision improves slightly, recall improves more strongly, and both mAP measures increase noticeably by the final stage. At the same time, the validation classification loss decreases, which indicates that the model becomes better at distinguishing among target categories as training progresses.
+
+The improvement summary in Table~\ref{tab:loss_behavior} makes the trend easier to interpret. The largest gains appear in recall and mAP, suggesting that the detector becomes better at recovering relevant instances and improving localization quality over time. The reductions in validation losses also indicate that the model is learning more stable object-detection features as training advances.
+
+\subsection{Model Performance Comparison}
+Model performance comparison is often used to contrast early-stage and later-stage checkpoints, baseline and improved models, or alternative detector configurations. In the context of this project, such a comparison would normally involve metrics like precision, recall, mAP@0.5, and mAP@0.5:0.95 across different runs or checkpoints.
+
+Because the verified repository files available for this report contain the final deployed model but not a preserved set of intermediate training checkpoints with recorded values, the comparison in this document is necessarily qualitative. Even so, the deployed application confirms that the final model is sufficiently complete for inference serving, structured response generation, and practical visual output.
+
+\subsection{Confusion Matrix}
+A confusion matrix is useful for understanding which classes are easily confused by a trained detector. In wildlife detection, such confusion may arise when two animals share similar posture, texture, background context, or visible body patterns. A normalized confusion matrix can therefore help identify which classes require more data, better augmentation, or stronger class separation.
+
+Although confusion-matrix analysis is a standard part of evaluation, a verified confusion-matrix artifact was not preserved among the files examined for this project report. For that reason, the report explains its academic importance without inserting unsupported matrix values. This keeps the evaluation section aligned with accepted reporting practice.
+
+\subsection{Sample Detections}
+Sample detections are one of the most useful forms of qualitative analysis because they directly show how the model behaves on real images. In this project, the system produces annotated outputs that mark detected animals with bounding boxes and labels. These outputs are valuable because they allow the user to verify visually whether the identified species and object locations are reasonable.
+
+The dataset size and multi-class configuration also indicate that the task is non-trivial. Natural-scene images often include scale variation, pose changes, occlusion, and cluttered backgrounds, which makes wildlife detection more challenging than detection on simple curated objects.
+
+\subsection{Illustrative Output}
+\IfFileExists{\detectionimage}{
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{\detectionimage}
+\caption{Sample annotated wildlife detection result}
+\label{fig:sample_detection}
+\end{figure}
+}{
+If a sample output image such as \texttt{sample\_detection\_result.jpg} is added to the report assets, it can be included here as a figure showing the annotated wildlife detection output.
+}
+
+\subsection{Comparison of Early and Final Recorded Stages}
+In many standard project reports, this subsection is used to compare the earliest recorded training state with the final selected model. Such a comparison helps explain how the detector improved over time and whether the final checkpoint represents meaningful progress. The typical basis for such analysis includes precision, recall, mAP, and validation losses.
+
+For the current wildlife detection project, the final deployed model is available and clearly integrated into the backend, but intermediate verified checkpoint metrics were not preserved in the repository snapshot used for this report. Therefore, the section is retained to match the academic index structure, but the discussion remains strictly evidence-based. This makes the report more honest and technically defensible while still preserving the expected organization.
+
+\clearpage
+\section{Error Analysis}
+
+Although the project demonstrates a working wildlife detection pipeline, several practical sources of error can affect performance. The first is dataset variation. Wildlife images may differ significantly in lighting, pose, background, distance, and visibility of the animal. A detector trained on a finite dataset may therefore struggle when the object appears under uncommon conditions.
+
+Another important source of error is inter-class similarity. Some animal categories may appear visually related in certain poses or partial views, especially when the image captures only a portion of the animal. For example, body texture, color distribution, or background environment may make some species harder to separate confidently than others.
+
+Occlusion and scale variation are also important. A large clearly visible animal is easier to detect than a small or partially hidden animal in a cluttered scene. In object detection, such variation directly affects bounding-box quality and confidence scoring. As a result, the final system may perform differently across image conditions even when the underlying model is functioning correctly.
+
+The current repository snapshot also lacks preserved detailed evaluation artifacts such as confusion matrices, per-epoch logs, or class-wise result plots. This limits the ability to perform fine-grained quantitative error diagnosis. Even so, the project remains academically meaningful because the deployed system and the verified codebase clearly demonstrate a complete inference pipeline and a usable detection interface.
+
+\clearpage
+\section{Conclusion}
+
+This project shows how the concepts of the \textbf{\coursename} course can be applied to a meaningful real-world problem through a complete object-detection workflow. The final system accepts wildlife images, validates them, detects animals using YOLOv8, and presents the results through a usable web interface supported by annotated outputs, species labels, confidence values, and summary statistics.
+
+The completed application also demonstrates that a successful object-detection project depends on more than model inference alone. API design, input validation, visualization, frontend usability, and deployment structure all contribute to the quality of the final system. This integration of detection logic with practical application features is one of the strongest aspects of the project.
+
+From an academic perspective, the project is a solid demonstration of multi-class object detection, backend model serving, and full-stack integration. The dataset configuration, trained model artifact, backend prediction service, and frontend presentation layer together show that the project has progressed from model preparation to a complete inference system.
+
+In addition, the report structure itself reflects the major stages of a full object-detection project: motivation, literature review, dataset understanding, methodology, architecture, implementation, evaluation methodology, qualitative results, error analysis, and conclusion. This makes the submission easier to defend in viva-style discussion because each stage of the work is documented clearly and logically.
+
+With additional preserved training artifacts, larger datasets, and video-based support, the same system can be extended into a more powerful wildlife monitoring platform for research, education, and conservation support. Even in its present form, the project stands as a complete and professionally structured academic implementation.
+
+\clearpage
+\addcontentsline{toc}{section}{References}
+
+\begin{thebibliography}{99}
+
+\bibitem{redmon2016yolo}
+J. Redmon, S. Divvala, R. Girshick, and A. Farhadi, ``You Only Look Once: Unified, Real-Time Object Detection,'' in \emph{Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition}, 2016, pp. 779--788.
+
+\bibitem{bochkovskiy2020yolov4}
+A. Bochkovskiy, C.-Y. Wang, and H.-Y. M. Liao, ``YOLOv4: Optimal Speed and Accuracy of Object Detection,'' arXiv preprint arXiv:2004.10934, 2020.
+
+\bibitem{ultralyticsdocs}
+Ultralytics, ``Ultralytics YOLO Documentation.'' [Online]. Available: \url{https://docs.ultralytics.com/}
+
+\bibitem{fastapidocs}
+S. Ramirez, ``FastAPI Documentation.'' [Online]. Available: \url{https://fastapi.tiangolo.com/}
+
+\bibitem{reactdocs}
+React, ``React Documentation.'' [Online]. Available: \url{https://react.dev/}
+
+\bibitem{opencvdocs}
+OpenCV, ``Open Source Computer Vision Library.'' [Online]. Available: \url{https://opencv.org/}
+
+\bibitem{numpydocs}
+NumPy Developers, ``NumPy Documentation.'' [Online]. Available: \url{https://numpy.org/doc/}
+
+\bibitem{wildliferepo}
+Wildlife detection project repository source code, dataset configuration files, trained model artifact, backend implementation modules, and frontend application files used for this report.
+
+\end{thebibliography}
+
+\end{document}

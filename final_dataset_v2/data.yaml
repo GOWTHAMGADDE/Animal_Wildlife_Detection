@@ -1,0 +1,28 @@
+path: .
+
+train: train/images
+val: valid/images
+
+nc: 20
+
+names:
+  - tiger
+  - lion
+  - leopard
+  - elephant
+  - bear
+  - wolf
+  - deer
+  - wildboar
+  - gorilla
+  - fox
+  - zebra
+  - giraffe
+  - cheetah
+  - moose
+  - jaguar
+  - hippopotamus
+  - kangaroo
+  - crocodile
+  - panda
+  - camel

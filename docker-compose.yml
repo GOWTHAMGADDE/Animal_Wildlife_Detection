@@ -1,0 +1,21 @@
+services:
+  backend:
+    build: ./backend
+    container_name: wildsight-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - WILDSIGHT_MODEL_PATH=/app/model/best_wildlife.pt
+      - WILDSIGHT_CORS_ORIGINS=["http://localhost:5173"]
+    volumes:
+      - ./best_wildlife.pt:/app/model/best_wildlife.pt:ro
+
+  frontend:
+    build: ./frontend
+    container_name: wildsight-frontend
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_BASE_URL=http://localhost:8000
+    depends_on:
+      - backend
